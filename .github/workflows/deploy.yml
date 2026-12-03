@@ -1,0 +1,52 @@
+name: Roq Site Deploy
+
+on:
+  push:
+    branches: [ main ]   # Switch to the branch which should be deployed to GitHub Pages
+  schedule:
+    - cron: "0 5 * * *"  # Runs every day at 05:00 UTC to publish scheduled content
+  workflow_dispatch:
+
+# Added to the generated workflow. The build job runs actions/configure-pages and
+# queries the Pages REST API to resolve the site URL, so it needs the Pages scope
+# too -- the generated file grants it to the deploy job only, which works just by
+# chance when the repository default for GITHUB_TOKEN is read-write. Declaring the
+# scopes at top level matches GitHub's own Pages starter workflow.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Added to the generated workflow: serialise deployments, but never cancel one that
+# is already publishing.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Full history for the git dates of the sitemap <lastmod>
+      - name: Generate Roq Site
+        uses: quarkiverse/quarkus-roq@v1.1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}   # Used to automatically get the GitHub Pages url
+          # Added to the generated workflow: the action defaults to Java 21, but the
+          # generated pom sets maven.compiler.release to 25. Keep the two in step.
+          java-version: 25
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
