@@ -46,3 +46,8 @@ nb-configuration.xml
 
 # Web Bundler
 node_modules/
+
+# prompts
+prompts/
+
+STATUS.md

@@ -1,4 +1,13 @@
 ---
-layout: 404
-image: logo.svg
+title: Page not found
+layout: default
+link: 404.html
+no-index-all: true
 ---
+
+<div class="page-not-found">
+  <div class="code">404</div>
+  <h1>Page not found</h1>
+  <p>The page you are looking for does not exist.</p>
+  <a href="{=site.url('/')}" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to the home page</a>
+</div>

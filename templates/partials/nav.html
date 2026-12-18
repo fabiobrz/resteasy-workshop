@@ -1,0 +1,40 @@
+<div id="top_subnav_branding">
+    <div id="banner">
+        <div class="container">
+            <a href="{=site.url('/')}" class="brand">
+                <span class="brand-name">RESTEasy Workshop</span>
+                <span class="brand-tagline">Hands-on examples for Jakarta RESTful Web Services</span>
+            </a>
+        </div>
+    </div>
+    <div id="proj_nav">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="sf-menu">
+                    {#for item in cdi:menu.items}
+                    {#if item.path.startsWith('http')}
+                    <li>
+                        <a href="{=item.path}" class="menu-title" target="_blank" rel="noopener">{=item.title}
+                            <i class="fa-solid fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a>
+                    </li>
+                    {#else}
+                    <li class="{=page.url.isActive(site.url(item.path).path) ? 'current' : ''}">
+                        <a href="{=site.url(item.path)}" class="menu-title">{=item.title}</a>
+                    </li>
+                    {/if}
+                    {/for}
+                    <li>
+                        <button id="theme-toggle" type="button" aria-label="Toggle theme">
+                            <i class="fas fa-moon"></i>
+                            <span class="theme-toggle-text">Dark</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

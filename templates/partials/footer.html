@@ -1,0 +1,35 @@
+<footer id="projsubnav_footer">
+    <div class="container">
+        <ul>
+            {#for item in cdi:menu.items}
+            {#if item.path.startsWith('http')}
+            <li><a href="{=item.path}" class="menu-title" target="_blank" rel="noopener">{=item.title}</a></li>
+            {#else}
+            <li><a href="{=site.url(item.path)}" class="menu-title">{=item.title}</a></li>
+            {/if}
+            {/for}
+        </ul>
+    </div>
+</footer>
+
+<div id="site-info">
+    <div class="container">
+        <div class="site-footer">
+            <div class="footer-links">
+                <a href="https://www.apache.org/licenses/LICENSE-2.0" class="license-badge">
+                    <i class="fas fa-balance-scale"></i> Apache License 2.0
+                </a>
+                <a href="https://github.com/fabiobrz/resteasy-workshop" class="source-link">
+                    <i class="fab fa-github"></i> Source
+                </a>
+            </div>
+            <div class="site-legal">
+                A hands-on workshop for <a href="https://resteasy.dev">RESTEasy</a>, an open source project of the
+                <a href="https://www.commonhaus.org/">Commonhaus Foundation</a>. The look and feel of this site is
+                derived from <a href="https://github.com/resteasy/resteasy.dev">resteasy.dev</a>
+                (Apache License 2.0). Trademarks of third parties are owned by their respective holders and their
+                mention here does not suggest any endorsement or association.
+            </div>
+        </div>
+    </div>
+</div>

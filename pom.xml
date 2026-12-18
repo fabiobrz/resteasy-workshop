@@ -20,7 +20,7 @@
           version resteasy.dev uses.
 
           Do NOT bump to 4.0.x until Roq supports it: the Web Bundler extension that
-          the default theme pulls in fails to load on Quarkus 4.0.1 with
+          quarkus-roq pulls in fails to load on Quarkus 4.0.1 with
           NoClassDefFoundError on DevServicesResultBuildItem$RunningDevService.
           `roq create` defaults to the latest platform, so a regenerated project will
           need this pin again.
@@ -49,13 +49,15 @@
             <version>2.2.1</version>
         </dependency>
         <dependency>
-            <groupId>io.quarkiverse.roq</groupId>
-            <artifactId>quarkus-roq-theme-default</artifactId>
-            <version>2.2.1</version>
-        </dependency>
-        <dependency>
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-arc</artifactId>
+        </dependency>
+        <!-- Syntax highlighting, bundled by the Web Bundler (see web/app/main.js). -->
+        <dependency>
+            <groupId>org.mvnpm</groupId>
+            <artifactId>highlight.js</artifactId>
+            <version>11.13.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
